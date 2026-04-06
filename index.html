@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 700px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; }
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Medical Exam</h3>
+        <p>30 MCQs | Clinical Cases Included</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "Carcinogenesis (Pathology)"; 
+
+    const mcqQuestions = [
+        {
+            question: "Which of the following is considered an internal carcinogenic agent?",
+            options: ["Asbestos", "Ultraviolet radiation", "Estrogen hormone", "Aflatoxin B1"],
+            correct: 2,
+            explanation: "الهرمونات (Hormones) بتعتبر من المسببات الداخلية للسرطان (Internal carcinogens)[cite: 1]. وزي ما شرحنا بالتفصيل في المحاضرة، الاستروجين (Estrogen) ممكن يشتغل كعامل محفز (promotor) في أورام معينة زي سرطان الثدي، والمبيض، وبطانة الرحم (Breast, ovarian, endometrial carcinoma)[cite: 1]. [Page: 5]",
+            difficulty: "easy"
+        },
+        {
+            question: "A 45-year-old farmer who is uncircumcised presents with a painless ulcerated mass on his glans penis. Which of the following internal factors is most likely implicated in the pathogenesis of this lesion?",
+            options: ["Human papillomavirus", "Smegma accumulation", "Excessive estrogen", "Azo dyes"],
+            correct: 1,
+            explanation: "المريض ده غير مختتن (uncircumcised)، وتراكم مادة الـ Smegma بيعتبر مسبب داخلي (Internal carcinogen) قوي جداً لحدوث سرطان العضو الذكري (Cancer penis)[cite: 1]. باقي الاختيارات هي إما مسببات خارجية (External carcinogens) أو مش مناسبة طبياً وتاريخياً للأعراض دي[cite: 1]. [Page: 5]",
+            difficulty: "hard"
+        },
+        {
+            question: "Ultraviolet (UV) rays are most strongly associated with the development of which type of malignancy?",
+            options: ["Osteosarcoma", "Leukemia", "Melanoma", "Pleural mesothelioma"],
+            correct: 2,
+            explanation: "الأشعة فوق البنفسجية (Ultraviolet rays) بتعمل طفرات في الجينات الخاصة بخلايا الجلد ومرتبطة بشكل مباشر بأورام الجلد الخبيثة زي الـ squamous cell carcinoma والـ basal cell carcinoma والـ Melanoma[cite: 1]. أما بالنسبة للـ Osteosarcoma والـ Leukemia فهم مرتبطين أكتر بالـ Artificial ionizing radiation[cite: 1]. [Page: 6]",
+            difficulty: "medium"
+        },
+        {
+            question: "Epstein-Barr virus (EBV) is strongly associated with the pathogenesis of:",
+            options: ["Cervical carcinoma", "Burkitt's lymphoma", "Hepatocellular carcinoma", "Urinary bladder carcinoma"],
+            correct: 1,
+            explanation: "فيروس ابشتاين بار (Epstein barr virus) معروف جداً إنه من الفيروسات المسرطنة (Viral carcinogens) القوية اللي بتسبب الورم الليمفاوي المعروف باسم Burkitt's lymphoma وكمان له دور كبير في سرطان البلعوم الأنفي (Nasopharyngeal carcinoma)[cite: 1]. [Page: 6]",
+            difficulty: "easy"
+        },
+        {
+            question: "A 50-year-old male from a rural area presents with painless hematuria. He gives a history of swimming in local canals during his childhood and was previously treated for Schistosomiasis. Which malignancy is he at the highest risk of developing?",
+            options: ["Hepatocellular carcinoma", "Renal cell carcinoma", "Urinary bladder carcinoma", "Prostate cancer"],
+            correct: 2,
+            explanation: "الحالة دي كلاسيكية جداً لعدوى البلهارسيا (Bilharziasis)، واللي بتعتبر Parasitic carcinogen بيعمل تهيج مزمن في جدار المثانة، وده بيؤدي في النهاية لسرطان المثانة (Urinary bladder carcinoma)[cite: 1]. مفيش اختصار هنا، لازم تربط التاريخ المرضي بالبلهارسيا كعامل مسبب للسرطان[cite: 1]. [Page: 6]",
+            difficulty: "hard"
+        },
+        {
+            question: "Which of the following pathogens is associated with both gastric carcinoma and gastric lymphoma?",
+            options: ["Hepatitis B virus", "Helicobacter pylori", "Human papillomavirus", "Aspergillus flavus"],
+            correct: 1,
+            explanation: "البكتيريا الحلزونية (Helicobacter pylori) بتعمل التهاب مزمن في جدار المعدة، ومع الوقت، التغيرات دي ممكن تتطور وتسبب سرطان المعدة (Gastric carcinoma) أو ورم ليمفاوي في المعدة (gastric lymphoma)[cite: 1]. [Page: 6]",
+            difficulty: "medium"
+        },
+        {
+            question: "A 60-year-old female breast cancer patient is currently receiving chemotherapy, including cyclophosphamide. Years later, she develops a new hematological malignancy. The cyclophosphamide acts as a:",
+            options: ["Direct acting alkylating agent causing leukemia", "Indirect acting agent causing lymphoma", "Viral carcinogen causing leukemia", "Promoter causing myeloma"],
+            correct: 0,
+            explanation: "أدوية العلاج الكيماوي زي الـ Cyclophosphamide بتعتبر Direct acting chemical carcinogens لأنها بتشتغل كـ Alkylating agents[cite: 1]. وللأسف ممكن تسبب أورام تانية ثانوية زي اللوكيميا (Leukemia) كعرض جانبي على المدى الطويل[cite: 1]. [Page: 8]",
+            difficulty: "hard"
+        },
+        {
+            question: "Tar found in tobacco products is an example of an indirect acting chemical carcinogen linked to which cancer?",
+            options: ["Lung carcinoma", "Hepatocellular carcinoma", "Osteosarcoma", "Melanoma"],
+            correct: 0,
+            explanation: "القطران (Tar) اللي بنلاقيه في منتجات التبغ بيحتاج لتعديل ميتابوليزمي في الجسم (metabolic conversion) عشان كده بنسميه Indirect acting[cite: 1]. وهو المسبب الأساسي لسرطان الرئة (Lung carcinoma) بالإضافة لسرطانات تجويف الفم والحنجرة والمريء[cite: 1]. [Page: 8]",
+            difficulty: "easy"
+        },
+        {
+            question: "A 35-year-old man who frequently consumes peanuts stored in damp silos presents with right upper quadrant abdominal pain and jaundice. A liver mass is discovered. Which chemical carcinogen is most likely responsible?",
+            options: ["Azo dyes", "Nitrosamines", "Asbestos", "Aflatoxin B1"],
+            correct: 3,
+            explanation: "الفول السوداني المتخزن في أماكن رطبة بينمو عليه فطر اسمه Aspergillus flavus بيفرز سم خطير جداً اسمه Aflatoxin B1[cite: 1]. السم ده يعتبر مسبب كيميائي غير مباشر (Indirect acting) وبيعمل سرطان صريح في الكبد (Hepatocellular carcinoma)[cite: 1]. [Page: 8]",
+            difficulty: "hard"
+        },
+        {
+            question: "The conversion of dietary nitrites into nitrosamines is predominantly associated with the development of:",
+            options: ["Hepatocellular carcinoma", "Stomach carcinoma", "Urinary bladder carcinoma", "Lung carcinoma"],
+            correct: 1,
+            explanation: "النيتريت (Nitrites) اللي بتستخدم في حفظ اللحوم بتتحول في الجسم لمركبات النيتروزامين (Nitrosamine)[cite: 1]. دي من المواد الكيميائية الخطيرة اللي بتسبب سرطان المعدة (Stomach carcinoma) بشكل أساسي[cite: 1]. [Page: 8]",
+            difficulty: "medium"
+        },
+        {
+            question: "A 65-year-old retired construction worker presents with severe shortness of breath and chest pain. Imaging reveals a thick pleural rind encasing his right lung. Biopsy confirms pleural mesothelioma. The most likely occupational exposure is:",
+            options: ["Ultraviolet radiation", "Cyclophosphamide", "Asbestos", "Tar"],
+            correct: 2,
+            explanation: "التعرض المستمر لمادة الأسبستوس (Asbestos) في العمالة الصناعية والبناء مرتبط ارتباط وثيق جداً بسرطان الرئة والورم الخبيث اللي بيصيب الغشاء البلوري المحيط بالرئة واللي بنسميه Pleural mesothelioma[cite: 1]. [Page: 8]",
+            difficulty: "hard"
+        },
+        {
+            question: "Which of the following is considered a high-risk (100%) precancerous lesion?",
+            options: ["Endometrial hyperplasia", "Leukoplakia", "Multiple familial polyposis coli", "Squamous metaplasia"],
+            correct: 2,
+            explanation: "الـ Multiple familial polyposis coli بيعتبر من الآفات عالية الخطورة (High risk lesions)، يعني نسبة تحوله لسرطان في القولون بتوصل لـ 100% لو ماتمش التدخل الطبي[cite: 1]. كمان الـ Xeroderma pigmentosa بتعتبر من نفس الفئة[cite: 1]. [Page: 11]",
+            difficulty: "easy"
+        },
+        {
+            question: "Dysplasia that involves the entire thickness of the epithelium but with an intact basement membrane is termed:",
+            options: ["Invasive carcinoma", "Carcinoma in situ", "Hyperplasia", "Metaplasia"],
+            correct: 1,
+            explanation: "ركز معايا يا دكتور، لما التغيرات الشاذة (Dysplastic changes) تاخد كل سمك طبقة الإبيثيليوم (whole thickness of epithelium) بس لسه مخترقتش الغشاء القاعدي (basement membrane is intact)، دي بنسميها Carcinoma in-situ أو intra-epithelial carcinoma[cite: 1]. [Page: 12]",
+            difficulty: "medium"
+        },
+        {
+            question: "Which of the following best describes the 'Initiation' step in carcinogenesis?",
+            options: ["Proliferation of mutated cells", "Reversible genetic changes", "Irreversible and nonlethal genetic mutation", "Autonomous growth"],
+            correct: 2,
+            explanation: "مرحلة الـ Initiation هي الخطوة الأولى والمهمة في عملية التسرطن (Carcinogenesis)، وبيحصل فيها تغير جيني أو طفرة (gene mutation) بتكون غير قابلة للانعكاس (Irreversible) ولكنها غير مميتة للخلية (nonlethal) عشان تقدر تكمل وتنقسم[cite: 1]. [Page: 15]",
+            difficulty: "easy"
+        },
+        {
+            question: "Proto-oncogenes become oncogenes when mutated. Which of the following statements about proto-oncogenes is true?",
+            options: ["They are recessive genes", "They normally inhibit cell proliferation", "They are normal genes that control growth and proliferation", "They are strictly acquired from viruses"],
+            correct: 2,
+            explanation: "الـ Proto-oncogenes هي جينات طبيعية موجودة في خلايانا ومسئولة عن التحكم في النمو والانقسام الطبيعي (controlling normal growth and proliferation)[cite: 1]. ولما بيحصلها طفرة بتتحول لـ Oncogenes وبتكون Dominant[cite: 1]. [Page: 17]",
+            difficulty: "medium"
+        },
+        {
+            question: "A 28-year-old woman is found to have an aggressively growing breast mass. Molecular profiling shows an overexpression of the Epidermal Growth Factor Receptor (EGFR). EGFR is an example of a:",
+            options: ["Tumor suppressor gene", "DNA repair gene", "Proto-oncogene", "Proapoptotic gene"],
+            correct: 2,
+            explanation: "مستقبل عامل النمو البشروي (EGFR) هو مثال كلاسيكي للـ Proto-oncogenes[cite: 1]. الطفرة فيه أو زيادة نشاطه بتؤدي لزيادة الإشارات التحفيزية للانقسام الخلوي، وده بنشوفه كتير كعامل أساسي في سرطان الثدي (Breast carcinoma)[cite: 1]. [Page: 17]",
+            difficulty: "hard"
+        },
+        {
+            question: "Tumor suppressor genes act normally to:",
+            options: ["Promote cell proliferation", "Inhibit cell proliferation", "Enhance DNA mutation rates", "Stimulate angiogenesis"],
+            correct: 1,
+            explanation: "الجينات الكابتة للأورام (Tumor suppressor genes) وظيفتها الأساسية والمهمة جداً هي إنتاج بروتينات تفرمل وتمنع انقسام الخلايا العشوائي (inhibit cell proliferation)[cite: 1]. التلف في الجينات دي بيفقدنا الفرامل وبيسمح بالتحول السرطاني[cite: 1]. [Page: 18]",
+            difficulty: "easy"
+        },
+        {
+            question: "A 42-year-old woman with a strong family history of early-onset breast and ovarian cancers undergoes genetic testing, which reveals a mutation. Both copies of this gene must be inactivated for tumor development. Which gene is most likely affected?",
+            options: ["EGFR", "BRCA-1", "bcl2", "BAX"],
+            correct: 1,
+            explanation: "الـ BRCA-1 والـ BRCA-2 من الجينات الكابتة للأورام (Tumor suppressor genes) المرتبطة بقوة بسرطان الثدي والمبيض[cite: 1]. ولازم النسختين (absence of both copies) يبوظوا عشان يحصل السرطان لأنهم بيشتغلوا كـ Recessive genes[cite: 1]. [Page: 18]",
+            difficulty: "hard"
+        },
+        {
+            question: "What is the primary role of the normal P53 gene when DNA damage occurs?",
+            options: ["It promotes angiogenesis around the damaged cell", "It causes cell cycle arrest at G1 to provide time for DNA repair", "It immediately destroys the cell membrane", "It stimulates telomerase activity"],
+            correct: 1,
+            explanation: "جين P53 اللي بنسميه (حارس الجينوم) لما بيحس بضرر في الـ DNA، بيعمل إيقاف لدورة الخلية عند مرحلة G1 عشان يدي فرصة لإنزيمات الإصلاح تصلح الخلل (provide time for DNA repair)[cite: 1]. لو فشلت عملية الإصلاح، بيوجه الخلية للموت المبرمج (Apoptosis)[cite: 1]. [Page: 19]",
+            difficulty: "medium"
+        },
+        {
+            question: "A tumor biopsy shows that the DNA repair mechanism has completely failed, yet the cell continues to divide rather than undergoing apoptosis. This indicates a failure in activating which specific proapoptotic gene normally triggered by P53?",
+            options: ["bcl2", "BRCA-1", "BAX", "EGFR"],
+            correct: 2,
+            explanation: "جين P53 لما بيفشل في إصلاح الـ DNA، المفروض بيفعل جين الـ BAX وده جين محفز للموت الخلوي المبرمج (Proapoptotic gene)[cite: 1]. لو الخلية انقسمت وما ماتتش، ده معناه إن فيه خلل واضح في المسار ده[cite: 1]. [Page: 19]",
+            difficulty: "hard"
+        },
+        {
+            question: "Which of the following is considered an anti-apoptotic gene that, when overactivated, prolongs the lifespan of mutated cells?",
+            options: ["P53", "bcl2", "BAX", "GADD45"],
+            correct: 1,
+            explanation: "جين bcl2 هو جين مضاد للموت الخلوي (Antiapoptotic)[cite: 1]. لما بيكون نشط بزيادة، بيطول عمر الخلية اللي فيها طفرة وبيمنعها من الانتحار (prolongation of life span)، وده بيؤدي لظهور أورام زي الـ Follicular B cell lymphoma[cite: 1]. [Page: 21]",
+            difficulty: "easy"
+        },
+        {
+            question: "A 6-year-old boy presents with severe freckling and multiple skin cancers in sun-exposed areas. His pediatrician explains this is a hereditary disorder caused by a defect in DNA mismatch repair genes (DNA ligases). What is the diagnosis?",
+            options: ["Multiple familial polyposis coli", "Xeroderma pigmentosa", "Familial breast carcinoma", "Leukoplakia"],
+            correct: 1,
+            explanation: "مرض جفاف الجلد المصطبغ (Xeroderma Pigmentosa) بيحصل نتيجة طفرة في الجينات المسئولة عن الـ DNA mismatch repair وخصوصاً إنزيمات الـ DNA ligases[cite: 1]. ده بيخلي المريض عرضة لسرطانات الجلد المتكررة مع أقل تعرض للشمس (frequent skin malignancies)[cite: 1]. [Page: 22]",
+            difficulty: "hard"
+        },
+        {
+            question: "The 'Promotion' phase of carcinogenesis depends on intrinsic and host factors. Which of the following is a key host factor required for a tumor to grow beyond 2 mm?",
+            options: ["Telomerase activation", "Overexpression of bcl2", "Angiogenesis", "DNA mismatch repair"],
+            correct: 2,
+            explanation: "الترويج للورم (Promotion) عشان الورم يكبر عن 2 مليمتر (Small localized tumor < 2 mm)، بيحتاج عامل مهم جداً من المضيف (Host factor) وهو تكوين أوعية دموية جديدة (Angiogenesis) عشان تتغذى الخلايا السرطانية[cite: 1]. [Page: 24]",
+            difficulty: "medium"
+        },
+        {
+            question: "Vascular Endothelial Growth Factor (VEGF) is secreted by tumor cells to strictly promote:",
+            options: ["Apoptosis", "DNA repair", "Angiogenesis", "Cell cycle arrest"],
+            correct: 2,
+            explanation: "خلايا الورم بتفرز مواد زي الـ VEGF والـ FGF عشان تحفز نمو أوعية دموية جديدة (Angiogenesis) كجزء من عملية الـ Promotion[cite: 1]. من غير الأوعية دي الورم مش هيقدر يوفر لنفسه الأكسجين والغذاء اللازمين[cite: 1]. [Page: 26]",
+            difficulty: "easy"
+        },
+        {
+            question: "Tumor heterogeneity observed during the progression phase is primarily due to:",
+            options: ["Monoclonal expansion stopping early", "Multiple ongoing mutations in different tumor cells", "The uniform nature of the original initiated cell", "Infection by multiple viral strains"],
+            correct: 1,
+            explanation: "في مرحلة التطور (Progression)، رغم إن الورم بدأ من خلية واحدة (Monoclonal)، إلا إنه مع الوقت بيبقى متنوع ومختلف (Heterogeneous) بسبب حدوث طفرات متعددة ومختلفة (multiple mutation) في خلايا الورم المختلفة أثناء الانقسام المستمر[cite: 1]. [Page: 27]",
+            difficulty: "medium"
+        },
+        {
+            question: "A patient with colon cancer initially responds well to chemotherapy. After 6 months, the tumor recurs and is completely resistant to the same drugs. The most likely underlying principle for this phenomenon is:",
+            options: ["Tumor progression selecting for resistant clones", "Transformation of the tumor back to a benign state", "Improved DNA repair by normal P53", "Reduced angiogenesis"],
+            correct: 0,
+            explanation: "دي ظاهرة خطيرة بنشوفها في مرحلة الـ Progression. الخلايا الحساسة للعلاج بتموت، والخلايا اللي اكتسبت طفرات خليتها مقاومة (Resistant clones) هي اللي بتعيش وتتكاثر بسرعة عشان تكون كتلة الورم الجديدة (Re-growth of tumour is by cells selected to be resistant to therapy)[cite: 1]. [Page: 28]",
+            difficulty: "hard"
+        },
+        {
+            question: "Which of the following viral agents is strongly associated with the development of cervical carcinoma?",
+            options: ["Hepatitis B virus", "Epstein Barr virus", "Human papilloma virus (HPV)", "Helicobacter pylori"],
+            correct: 2,
+            explanation: "فيروس الورم الحليمي البشري (Human papilloma virus - HPV) هو السبب الفيروسي المباشر والرئيسي اللي بيؤدي للإصابة بسرطان عنق الرحم (Cervical carcinoma) بناءً على ما درسناه في الـ Viral carcinogens[cite: 1]. [Page: 6]",
+            difficulty: "easy"
+        },
+        {
+            question: "A low-risk precancerous lesion is one where the incidence of malignancy is around 3-5%. An example of this is:",
+            options: ["Multiple familial polyposis coli", "Xeroderma pigmentosa", "Leukoplakia", "Carcinoma in situ"],
+            correct: 2,
+            explanation: "الـ Leukoplakia والـ endometrial hyperplasia بيعتبروا من الآفات منخفضة الخطورة (Low risk lesions)[cite: 1]. يعني نسبة تحولها لسرطان صريح بتكون قليلة نسبياً (حوالي 3 لـ 5%) مقارنة بالآفات عالية الخطورة[cite: 1]. [Page: 11]",
+            difficulty: "medium"
+        },
+        {
+            question: "During a routine endoscopy, a 55-year-old male is found to have an adenomatous polyp in his colon. The gastroenterologist recommends complete removal because this polyp is considered a/an:",
+            options: ["High risk (100%) malignant tumor", "Inherited germ cell mutation", "Acquired preneoplastic disorder", "Non-neoplastic acute inflammatory lesion"],
+            correct: 2,
+            explanation: "الزوائد اللحمية زي الـ Adenomatous polyp of colon بتعتبر من التغيرات المكتسبة القابلة للتحول السرطاني (Acquired preneoplastic disorders)[cite: 1]. ولازم تتشال جراحياً لمنعها من التطور لسرطان قولون خبيث[cite: 1]. [Page: 9]",
+            difficulty: "hard"
+        },
+        {
+            question: "The activation of the bcl2 gene in Follicular B cell lymphoma leads to tumor development primarily by:",
+            options: ["Enhancing DNA mismatch repair", "Acting as a tumor suppressor", "Decreasing apoptosis", "Promoting direct angiogenesis"],
+            correct: 2,
+            explanation: "تفعيل جين bcl2 بيؤدي لعمله كمضاد للموت الخلوي (Antiapoptotic)، وبالتالي بيقلل من عملية الانتحار الخلوي المبرمج (Decreasing apoptosis)[cite: 1]. ده بيسمح للخلايا المحورة جينياً إنها تعيش وتتكاثر وتكون الورم[cite: 1]. [Page: 21]",
+            difficulty: "medium"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
